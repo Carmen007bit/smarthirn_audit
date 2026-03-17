@@ -743,6 +743,63 @@ nav {
 }
 .data-table input:focus { border-color: var(--green); background: var(--green-light); }
 
+/* ── MOBILE FAB ── */
+.mobile-fab {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  width: 52px; height: 52px;
+  background: var(--green);
+  border: 2.5px solid var(--yellow);
+  color: var(--yellow);
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 200;
+  box-shadow: 0 4px 20px rgba(16,48,48,0.4);
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.mobile-menu {
+  display: none;
+  position: fixed;
+  bottom: 86px;
+  right: 16px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  overflow: hidden;
+  min-width: 200px;
+}
+.mobile-menu button {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--gray-200);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-menu button:last-child { border-bottom: none; }
+.mobile-menu button:hover { background: var(--gray-100); }
+.mobile-menu.open { display: block; }
+
+@media (max-width: 640px) {
+  .save-bar { display: none !important; }
+  .mobile-fab { display: flex; }
+}
+
 /* ── SAVE BAR ── */
 .save-bar {
   position: fixed;
@@ -817,6 +874,115 @@ nav {
 .page.active .card:nth-child(2) { animation-delay: 0.05s; }
 .page.active .card:nth-child(3) { animation-delay: 0.1s; }
 .page.active .card:nth-child(4) { animation-delay: 0.15s; }
+
+/* ── PLACEHOLDER CONTRAST ── */
+input::placeholder,
+textarea::placeholder { color: var(--gray-600) !important; opacity: 1; }
+.kpi-input::placeholder { color: rgba(255,255,255,0.5) !important; }
+.kpi-box.yellow .kpi-input::placeholder { color: rgba(16,48,48,0.45) !important; }
+.swot-input::placeholder { color: rgba(16,48,48,0.45) !important; }
+.kanal-hdr input::placeholder { color: rgba(248,216,0,0.45) !important; }
+
+/* ══════════════════════════════════════
+   MOBILE STYLES (max-width: 640px)
+══════════════════════════════════════ */
+@media (max-width: 640px) {
+
+  /* Nav */
+  nav { padding: 0 16px; height: 52px; }
+  .nav-title { display: none; }
+  .btn-print { padding: 7px 12px; font-size: 10px; }
+
+  /* Tabs: scrollable, compact */
+  .tabs { padding: 0 12px; gap: 0; }
+  .tab { padding: 10px 12px; font-size: 10px; letter-spacing: 0.5px; }
+
+  /* Main padding */
+  .main { padding: 16px 12px 100px; }
+
+  /* Cover */
+  .cover { padding: 28px 22px; }
+  .cover h1 { font-size: 28px; }
+  .cover p { font-size: 13px; }
+  .cover-fields { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Info grid */
+  .info-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  /* KPI row */
+  .kpi-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Platform grid */
+  .platform-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  /* Top content grid */
+  .top-content-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Two col → single col */
+  .two-col { grid-template-columns: 1fr; gap: 16px; }
+  .form-grid-2 { grid-template-columns: 1fr; gap: 10px; }
+  .form-grid-3 { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* SWOT grid */
+  .swot-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Kanal header */
+  .kanal-hdr { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .kanal-hdr-r { min-width: unset; text-align: left; width: 100%; }
+  .kanal-hdr-r input { width: 100%; }
+
+  /* NS block */
+  .ns-block { flex-direction: column; gap: 10px; }
+  .ns-num { font-size: 20px; }
+  .ns-sub { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Card body padding */
+  .card-body { padding: 14px; }
+
+  /* Performance table: horizontal scroll */
+  .card-body > div[style*="background:#103030"] {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .perf-table { min-width: 500px; }
+  .perf-table th, .perf-table td { padding: 6px 6px; }
+
+  /* Data table */
+  .data-table th, .data-table td { padding: 5px 6px; font-size: 12px; }
+
+  /* Save bar: compact on mobile */
+  .save-bar {
+    padding: 10px 14px;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .save-bar p { font-size: 11px; text-align: center; }
+  .save-actions { justify-content: center; gap: 8px; }
+  .btn-save { padding: 9px 14px; font-size: 11px; flex: 1; text-align: center; }
+
+  /* Forms */
+  .form-input { font-size: 14px; padding: 10px 12px; }
+  textarea.form-input { min-height: 70px; }
+
+  /* Inputs larger touch targets */
+  input, select, textarea { min-height: 40px; font-size: 14px !important; }
+  .kpi-input { height: 40px; font-size: 16px !important; }
+  .swot-input { height: 36px; font-size: 13px !important; }
+
+  /* Checklist */
+  .checklist li { padding: 13px 14px; font-size: 14px; }
+  .check-icon { width: 22px; height: 22px; }
+
+  /* CTA block */
+  .cta-block { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px 20px; }
+  .cta-block h2 { font-size: 16px; }
+  .cta-btn { width: 100%; text-align: center; padding: 14px; }
+
+  /* Tip */
+  .tip { font-size: 12px; padding: 10px 12px; }
+
+}
 </style>
 </head>
 <body>
@@ -1330,14 +1496,22 @@ nav {
 
 </div><!-- /main -->
 
-<!-- SAVE BAR -->
-<div class="save-bar">
+<!-- SAVE BAR (desktop) -->
+<div class="save-bar" id="saveBar">
   <p>Fortschritt wird <span>automatisch gespeichert</span></p>
   <div class="save-actions">
     <button class="btn-save" onclick="clearAll()">Zurücksetzen</button>
-    <button class="btn-save" onclick="exportJSON()">Export JSON</button>
-    <button class="btn-save primary" onclick="window.print()">⬇ Als PDF speichern</button>
+    <button class="btn-save" onclick="exportJSON()">JSON</button>
+    <button class="btn-save primary" onclick="window.print()">⬇ PDF</button>
   </div>
+</div>
+
+<!-- MOBILE FAB -->
+<button class="mobile-fab" id="mobileFab" onclick="toggleMobileMenu()" aria-label="Aktionen">⋯</button>
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="window.print(); toggleMobileMenu()">⬇ Als PDF speichern</button>
+  <button onclick="exportJSON(); toggleMobileMenu()">Export JSON</button>
+  <button onclick="clearAll(); toggleMobileMenu()" style="color:#c04040;">Zurücksetzen</button>
 </div>
 
 <script>
@@ -1433,6 +1607,20 @@ document.addEventListener('change', scheduleAutosave);
 // ── INIT ──
 loadData();
 updateProgress();
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+// Close menu when tapping outside
+document.addEventListener('click', function(e) {
+  const fab = document.getElementById('mobileFab');
+  const menu = document.getElementById('mobileMenu');
+  if (!fab.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
 </script>
 </body>
 </html>
