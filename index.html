@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Audit – Smarthirn</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #103030;
+  --green-mid: #1a4a4a;
+  --green-light: #e8f5e8;
+  --yellow: #F8D800;
+  --yellow-light: #fffde6;
+  --white: #ffffff;
+  --gray-100: #f5f7f5;
+  --gray-200: #e8ece8;
+  --gray-400: #8fa08f;
+  --gray-600: #4a5f4a;
+  --text: #0d2828;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(16,48,48,0.1);
+  --shadow-lg: 0 8px 32px rgba(16,48,48,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--gray-100);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--green);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+.nav-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-title {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.btn-print {
+  background: var(--yellow);
+  color: var(--green);
+  border: none;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-print:hover { opacity: 0.85; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  background: var(--green-mid);
+  height: 3px;
+}
+.progress-fill {
+  height: 3px;
+  background: var(--yellow);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ── TABS ── */
+.tabs {
+  background: var(--green);
+  padding: 0 32px;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+.tab {
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  user-select: none;
+}
+.tab:hover { color: rgba(255,255,255,0.8); }
+.tab.active {
+  color: var(--yellow);
+  border-bottom-color: var(--yellow);
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ── PAGE (tab content) ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.card-header {
+  background: var(--green);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-header h3 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.card-body { padding: 20px; }
+
+/* ── COVER PAGE ── */
+.cover {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 220px; height: 220px;
+  background: var(--yellow);
+  border-radius: 50%;
+  opacity: 0.08;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: 40px;
+  width: 160px; height: 160px;
+  background: var(--yellow);
+  border-radius: 50%;
+  opacity: 0.05;
+}
+.cover-badge {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.cover h1 {
+  font-size: 42px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.cover h1 span { color: var(--yellow); }
+.cover p {
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+.cover-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  max-width: 580px;
+}
+.cover-field label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+}
+.cover-field input {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.cover-field input::placeholder { color: rgba(255,255,255,0.25); }
+.cover-field input:focus { border-color: var(--yellow); }
+
+/* ── INFO BOXES ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.info-box {
+  padding: 18px;
+  border-radius: var(--radius);
+}
+.info-box.dark { background: var(--green); }
+.info-box.yellow { background: var(--yellow); }
+.info-box.outline { background: white; border: 1.5px solid var(--green); }
+.info-box-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.info-box.dark .info-box-title { color: rgba(255,255,255,0.45); }
+.info-box.yellow .info-box-title { color: var(--green-mid); }
+.info-box.outline .info-box-title { color: var(--gray-600); }
+.info-box ul { list-style: none; }
+.info-box ul li {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.info-box.dark ul li { color: rgba(255,255,255,0.85); }
+.info-box.yellow ul li, .info-box.outline ul li { color: var(--green); }
+
+/* ── KPI ROW ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.kpi-box {
+  border-radius: var(--radius);
+  padding: 14px 12px 12px;
+  text-align: center;
+}
+.kpi-box.dark { background: var(--green); }
+.kpi-box.yellow { background: var(--yellow); }
+.kpi-input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-bottom: 2px solid;
+  border-radius: 0;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  margin-bottom: 8px;
+  transition: border-color 0.2s;
+}
+.kpi-box.dark .kpi-input {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.3);
+  color: white;
+}
+.kpi-box.dark .kpi-input:focus { border-color: var(--yellow); }
+.kpi-box.yellow .kpi-input {
+  background: rgba(16,48,48,0.08);
+  border-color: rgba(16,48,48,0.25);
+  color: var(--green);
+}
+.kpi-box.yellow .kpi-input:focus { border-color: var(--green); }
+.kpi-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.kpi-box.dark .kpi-label { color: rgba(255,255,255,0.6); }
+.kpi-box.yellow .kpi-label { color: var(--green); }
+
+/* ── PLATFORM GRID ── */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.plat-box {
+  border: 1.5px solid var(--green);
+  border-radius: var(--radius);
+  padding: 12px 8px;
+  text-align: center;
+}
+.plat-name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--green);
+  display: block;
+  margin-bottom: 8px;
+}
+.plat-box input {
+  width: 100%;
+  text-align: center;
+  background: var(--gray-100);
+  border: none;
+  border-bottom: 1.5px solid var(--green);
+  padding: 5px 4px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  outline: none;
+  margin-bottom: 4px;
+}
+.plat-sub { font-size: 9px; color: var(--gray-400); }
+
+/* ── PERFORMANCE TABLE ── */
+.perf-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.perf-table th {
+  background: var(--green);
+  color: var(--yellow);
+  padding: 10px 12px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 700;
+}
+.perf-table td { padding: 6px 8px; border-bottom: 1px solid var(--gray-200); }
+.perf-table input {
+  width: 100%;
+  background: var(--gray-100);
+  border: none;
+  border-bottom: 1.5px solid var(--green);
+  padding: 6px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--green);
+  outline: none;
+}
+.perf-table input:focus { border-color: var(--yellow); background: var(--yellow-light); }
+
+/* ── TOP CONTENT ── */
+.top-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+}
+.tc-box {
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.tc-badge {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+}
+.tc-img-area {
+  background: var(--gray-200);
+  height: 80px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-bottom: 12px;
+  cursor: pointer;
+  border: 2px dashed var(--gray-200);
+  transition: all 0.2s;
+}
+.tc-img-area:hover { border-color: var(--green); color: var(--green); }
+
+/* ── FORM GROUP ── */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  background: var(--gray-100);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: all 0.2s;
+}
+.form-input:focus {
+  border-color: var(--green);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(16,48,48,0.07);
+}
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.6;
+}
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; border: 1.5px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; }
+.checklist li {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li:hover { background: var(--gray-100); }
+.checklist li.checked { background: var(--green-light); }
+.check-icon {
+  width: 18px; height: 18px;
+  border: 2px solid var(--green);
+  border-radius: 3px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.checklist li.checked .check-icon {
+  background: var(--green);
+  border-color: var(--green);
+}
+.check-icon::after {
+  content: '✓';
+  color: white;
+  font-size: 11px;
+  display: none;
+}
+.checklist li.checked .check-icon::after { display: block; }
+
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--green);
+  border-bottom: 2px solid var(--yellow);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  margin-top: 20px;
+  display: block;
+}
+.sec-title:first-child { margin-top: 0; }
+
+/* ── KANAL HEADER ── */
+.kanal-hdr {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+.kanal-hdr-l { flex: 1; }
+.kanal-hdr-l label { font-size: 9px; color: rgba(248,216,0,0.6); letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.kanal-hdr input {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255,255,255,0.3);
+  color: var(--yellow);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  outline: none;
+  padding: 4px 0;
+}
+.kanal-hdr input::placeholder { color: rgba(248,216,0,0.3); }
+.kanal-hdr input:focus { border-color: var(--yellow); }
+.kanal-hdr-r { min-width: 160px; text-align: right; }
+.kanal-hdr-r label { font-size: 9px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+
+/* ── TWO COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ── ANALYSE BLOCKS ── */
+.ab { border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+.ab.gr { background: #f0faf0; border-left: 4px solid var(--green); }
+.ab.yw { background: var(--yellow-light); border-left: 4px solid var(--yellow); }
+.ab.bl { background: #edf4f8; border-left: 4px solid #3080a0; }
+.ab.gg { background: var(--gray-100); border-left: 4px solid var(--gray-400); }
+.ab .sec-title { margin-top: 0; font-size: 9px; }
+
+/* ── SWOT GRID ── */
+.swot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.swot-cell {
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.swot-cell.s { background: var(--green); }
+.swot-cell.w { background: #1a4040; }
+.swot-cell.o { background: var(--yellow); }
+.swot-cell.t { background: #e0b800; }
+.swot-cell-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.swot-cell.s .swot-cell-title,
+.swot-cell.w .swot-cell-title { color: var(--yellow); }
+.swot-cell.o .swot-cell-title,
+.swot-cell.t .swot-cell-title { color: var(--green); }
+.swot-input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  border: none;
+  border-bottom: 1.5px solid;
+  margin-bottom: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  padding: 0 4px;
+  transition: background 0.2s;
+  border-radius: 2px;
+}
+.swot-cell.s .swot-input,
+.swot-cell.w .swot-input {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(255,255,255,0.6);
+  color: var(--green);
+}
+.swot-cell.s .swot-input:focus,
+.swot-cell.w .swot-input:focus { background: white; }
+.swot-cell.o .swot-input,
+.swot-cell.t .swot-input {
+  background: rgba(255,255,255,0.75);
+  border-color: rgba(16,48,48,0.35);
+  color: var(--green);
+}
+.swot-cell.o .swot-input:focus,
+.swot-cell.t .swot-input:focus { background: white; }
+
+/* ── DARK INSIGHT BLOCK ── */
+.insight-block {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.insight-block .sec-title { color: var(--yellow); border-color: rgba(248,216,0,0.4); margin-top: 0; }
+.insight-block input, .insight-block textarea {
+  display: block;
+  width: 100%;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--green);
+  outline: none;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+.insight-block input:focus,
+.insight-block textarea:focus { background: white; }
+
+/* ── NEXT STEP BLOCK ── */
+.ns-block {
+  border-left: 5px solid var(--yellow);
+  background: var(--gray-100);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ns-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--yellow);
+  text-shadow: 1px 1px 0 var(--green);
+  line-height: 1;
+  min-width: 32px;
+  padding-top: 2px;
+}
+.ns-content { flex: 1; }
+.ns-content .form-input { margin-bottom: 10px; }
+.ns-sub { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+.ns-sub input {
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.ns-sub input:focus { border-color: var(--green); }
+.prio-select {
+  background: white;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+/* ── CTA BLOCK ── */
+.cta-block {
+  background: var(--green);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.cta-block h2 { font-size: 18px; color: var(--yellow); margin-bottom: 8px; }
+.cta-block p { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; max-width: 460px; }
+.cta-btn {
+  background: var(--yellow);
+  color: var(--green);
+  border: none;
+  padding: 14px 24px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.cta-btn:hover { opacity: 0.85; }
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  background: var(--green);
+  color: var(--yellow);
+  padding: 9px 12px;
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: left;
+  font-weight: 700;
+}
+.data-table td { padding: 5px 6px; border-bottom: 1px solid var(--gray-200); }
+.data-table tr:nth-child(even) td { background: var(--gray-100); }
+.data-table input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--gray-200);
+  padding: 4px 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+}
+.data-table input:focus { border-color: var(--green); background: var(--green-light); }
+
+/* ── SAVE BAR ── */
+.save-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(16,48,48,0.97);
+  backdrop-filter: blur(8px);
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 50;
+  border-top: 2px solid var(--yellow);
+}
+.save-bar p { font-size: 12px; color: rgba(255,255,255,0.6); }
+.save-bar span { color: var(--yellow); font-weight: 600; }
+.save-actions { display: flex; gap: 10px; }
+.btn-save {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.8);
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-save:hover { border-color: var(--yellow); color: var(--yellow); }
+.btn-save.primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--green);
+}
+.btn-save.primary:hover { opacity: 0.85; }
+
+/* ── PRINT ── */
+@media print {
+  nav, .tabs, .save-bar, .progress-bar, .btn-print { display: none !important; }
+  body { background: white; }
+  .main { max-width: 100%; padding: 0; }
+  .page { display: block !important; page-break-after: always; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* ── TOOLTIP ── */
+.tip {
+  background: var(--green-light);
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--green);
+  margin-top: 12px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 2px;
+  background: linear-gradient(to right, var(--green), var(--yellow), var(--green));
+  margin: 20px 0;
+  border-radius: 2px;
+}
+
+/* ── ANIMATION ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page.active .card { animation: fadeIn 0.3s ease both; }
+.page.active .card:nth-child(2) { animation-delay: 0.05s; }
+.page.active .card:nth-child(3) { animation-delay: 0.1s; }
+.page.active .card:nth-child(4) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Smarthirn</div>
+  <div class="nav-right">
+    <span class="nav-title">Social Media Audit</span>
+    <button class="btn-print" onclick="window.print()">⬇ Als PDF</button>
+  </div>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab(0)">① Cover</div>
+  <div class="tab" onclick="showTab(1)">② Übersicht</div>
+  <div class="tab" onclick="showTab(2)">③ Kanal-Analyse</div>
+  <div class="tab" onclick="showTab(3)">④ SWOT</div>
+  <div class="tab" onclick="showTab(4)">⑤ Maßnahmen</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════
+     TAB 1: COVER
+══════════════════════════════════ -->
+<div class="page active" id="page-0">
+
+  <div class="cover">
+    <div class="cover-badge">Kostenlose Vorlage</div>
+    <h1>Social Media<br><span>Audit</span></h1>
+    <p>Analysiere deine Präsenz – Kanal für Kanal.<br>Finde Schwächen. Nutze Chancen. Wachse gezielt.</p>
+    <div class="cover-fields">
+      <div class="cover-field">
+        <label>Marke / Projekt</label>
+        <input type="text" placeholder="z.B. Smarthirn" id="c_brand">
+      </div>
+      <div class="cover-field">
+        <label>Zeitraum</label>
+        <input type="text" placeholder="z.B. April 2026" id="c_zeitraum">
+      </div>
+      <div class="cover-field">
+        <label>Erstellt von</label>
+        <input type="text" placeholder="Dein Name" id="c_autor">
+      </div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-box dark">
+      <div class="info-box-title">Enthält</div>
+      <ul>
+        <li>✅ Gesamtübersicht</li>
+        <li>✅ Kanal-Analyse</li>
+        <li>✅ SWOT-Analyse</li>
+        <li>✅ Nächste Schritte</li>
+      </ul>
+    </div>
+    <div class="info-box yellow">
+      <div class="info-box-title">Für wen?</div>
+      <ul>
+        <li>▸ Content Creator</li>
+        <li>▸ Social Media Manager</li>
+        <li>▸ Marken &amp; Unternehmen</li>
+        <li>▸ Freelancer</li>
+      </ul>
+    </div>
+    <div class="info-box outline">
+      <div class="info-box-title">So nutzt du es</div>
+      <ul>
+        <li>1. Daten sammeln</li>
+        <li>2. Felder ausfüllen</li>
+        <li>3. Analyse ableiten</li>
+        <li>4. Maßnahmen umsetzen</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="border-left: 4px solid #F8D800; font-style: italic; color: #103030; font-size: 14px; line-height: 1.7;">
+      „Was du nicht misst, kannst du nicht verbessern. Ein Audit ist der erste Schritt zu bewusstem Wachstum."
+      <div style="margin-top:8px; font-size:10px; font-weight:700; letter-spacing:1.5px; color:#8fa08f; font-style:normal;">— SMARTHIRN</div>
+    </div>
+  </div>
+
+  <div style="text-align:right; margin-top:8px;">
+    <button class="btn-print" onclick="showTab(1)">Weiter → Übersicht</button>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════
+     TAB 2: ÜBERSICHT
+══════════════════════════════════ -->
+<div class="page" id="page-1">
+
+  <div class="card">
+    <div class="card-header"><h3>Community – Alle Kanäle</h3></div>
+    <div class="card-body">
+      <div class="kpi-row">
+        <div class="kpi-box dark">
+          <input class="kpi-input" placeholder="—" id="k_followers">
+          <div class="kpi-label">Gesamt-Follower</div>
+        </div>
+        <div class="kpi-box yellow">
+          <input class="kpi-input" placeholder="—" id="k_growth">
+          <div class="kpi-label">Monatl. Wachstum</div>
+        </div>
+        <div class="kpi-box dark">
+          <input class="kpi-input" placeholder="—" id="k_gender">
+          <div class="kpi-label">Hauptgeschlecht</div>
+        </div>
+        <div class="kpi-box yellow">
+          <input class="kpi-input" placeholder="—" id="k_age">
+          <div class="kpi-label">Altersgruppe</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Präsenz in sozialen Netzwerken</h3></div>
+    <div class="card-body">
+      <div class="platform-grid">
+        <div class="plat-box"><span class="plat-name">Instagram</span><input placeholder="—"><span class="plat-sub">Follower</span></div>
+        <div class="plat-box"><span class="plat-name">TikTok</span><input placeholder="—"><span class="plat-sub">Follower</span></div>
+        <div class="plat-box"><span class="plat-name">LinkedIn</span><input placeholder="—"><span class="plat-sub">Follower</span></div>
+        <div class="plat-box"><span class="plat-name">YouTube</span><input placeholder="—"><span class="plat-sub">Abonnenten</span></div>
+        <div class="plat-box"><span class="plat-name">Facebook</span><input placeholder="—"><span class="plat-sub">Follower</span></div>
+        <div class="plat-box"><span class="plat-name">Sonstige</span><input placeholder="—"><span class="plat-sub">Follower</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Performance – Alle Kanäle</h3></div>
+    <div class="card-body" style="background:#103030; padding:16px 20px;">
+      <table class="perf-table">
+        <tr>
+          <th>Reichweite</th><th>Δ</th>
+          <th>Aufrufe</th><th>Δ</th>
+          <th>Interaktionen</th><th>Δ</th>
+          <th>Eng. Rate</th><th>Δ</th>
+        </tr>
+        <tr>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+          <td><input placeholder="—" style="background:rgba(255,255,255,0.9);color:#103030;"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Top 3 Content – Alle Kanäle</h3></div>
+    <div class="card-body">
+      <div class="top-content-grid">
+        <div class="tc-box">
+          <span class="tc-badge">#1</span>
+          <div class="tc-img-area">📎 Screenshot einfügen</div>
+          <div class="form-group"><label>Kanal</label><input type="text" class="form-input" placeholder="z.B. Instagram"></div>
+          <div class="form-group"><label>KPI / Ergebnis</label><input type="text" class="form-input" placeholder="z.B. 45K Aufrufe"></div>
+        </div>
+        <div class="tc-box">
+          <span class="tc-badge">#2</span>
+          <div class="tc-img-area">📎 Screenshot einfügen</div>
+          <div class="form-group"><label>Kanal</label><input type="text" class="form-input" placeholder="z.B. TikTok"></div>
+          <div class="form-group"><label>KPI / Ergebnis</label><input type="text" class="form-input" placeholder="z.B. 8% Eng. Rate"></div>
+        </div>
+        <div class="tc-box">
+          <span class="tc-badge">#3</span>
+          <div class="tc-img-area">📎 Screenshot einfügen</div>
+          <div class="form-group"><label>Kanal</label><input type="text" class="form-input" placeholder="z.B. LinkedIn"></div>
+          <div class="form-group"><label>KPI / Ergebnis</label><input type="text" class="form-input" placeholder="z.B. 320 Klicks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Hauptländer &amp; Notizen</h3></div>
+    <div class="card-body">
+      <div class="two-col">
+        <div>
+          <table class="data-table">
+            <tr><th style="width:60%;">Land</th><th>Anteil %</th></tr>
+            <tr><td><input placeholder="z.B. Deutschland"></td><td><input placeholder="—"></td></tr>
+            <tr><td><input placeholder="z.B. Österreich"></td><td><input placeholder="—"></td></tr>
+            <tr><td><input placeholder="z.B. Schweiz"></td><td><input placeholder="—"></td></tr>
+            <tr><td><input placeholder="Sonstige"></td><td><input placeholder="—"></td></tr>
+          </table>
+        </div>
+        <div>
+          <span class="sec-title">Allgemeine Beobachtungen</span>
+          <textarea class="form-input form-textarea" placeholder="Was fällt dir insgesamt auf? Trends, Besonderheiten, Auffälligkeiten …"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>Tipp:</strong> Trage hier die Summe aller Kanäle ein. Die Kanal-Einzelanalyse folgt im nächsten Schritt.</div>
+
+</div>
+
+
+<!-- ══════════════════════════════════
+     TAB 3: KANAL-ANALYSE
+══════════════════════════════════ -->
+<div class="page" id="page-2">
+
+  <div class="kanal-hdr">
+    <div class="kanal-hdr-l">
+      <label>Kanal</label>
+      <input type="text" placeholder="z.B. Instagram" id="kanal_name">
+    </div>
+    <div class="kanal-hdr-r">
+      <label>Hauptziel des Kanals</label>
+      <input type="text" placeholder="z.B. Engagement" style="background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,0.3);color:white;font-family:inherit;font-size:13px;font-weight:500;width:160px;outline:none;padding:4px 0;" id="kanal_ziel">
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <!-- LINKS -->
+    <div>
+      <div class="card">
+        <div class="card-header"><h3>Profil-Checkliste</h3></div>
+        <div class="card-body" style="padding:0;">
+          <ul class="checklist" id="checklist">
+            <li onclick="toggle(this)"><span class="check-icon"></span>Profil vollständig &amp; aktuell</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Professioneller Benutzername</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Hochwertiges Profilbild</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Bio SEO-optimiert</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Link in der Bio</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Konsistente Markenidentität</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Angepinnte Top-Posts</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Highlights aktuell &amp; strukturiert</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Regelmäßige Stories</li>
+            <li onclick="toggle(this)"><span class="check-icon"></span>Shopping-Tags gesetzt</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Community-Daten</h3></div>
+        <div class="card-body">
+          <table class="data-table">
+            <tr><th style="width:55%;">Kennzahl</th><th>Wert</th></tr>
+            <tr><td>Follower gesamt</td><td><input placeholder="—"></td></tr>
+            <tr><td>Monatl. Wachstum</td><td><input placeholder="—"></td></tr>
+            <tr><td>Hauptgeschlecht</td><td><input placeholder="—"></td></tr>
+            <tr><td>Hauptaltersgruppe</td><td><input placeholder="—"></td></tr>
+            <tr><td>Top-Land</td><td><input placeholder="—"></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Top Posts</h3></div>
+        <div class="card-body">
+          <div class="form-group"><label>Post #1</label><input type="text" class="form-input" placeholder="Link oder Beschreibung"></div>
+          <div class="form-group"><label>Post #2</label><input type="text" class="form-input" placeholder="Link oder Beschreibung"></div>
+          <div class="form-group"><label>Post #3</label><input type="text" class="form-input" placeholder="Link oder Beschreibung"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECHTS -->
+    <div>
+      <div class="card">
+        <div class="card-header"><h3>Content &amp; Performance</h3></div>
+        <div class="card-body">
+          <div class="form-grid-3" style="margin-bottom:14px;">
+            <div class="form-group"><label>Posts gesamt</label><input type="text" class="form-input" placeholder="—"></div>
+            <div class="form-group"><label>Frequenz</label><input type="text" class="form-input" placeholder="z.B. täglich"></div>
+            <div class="form-group"><label>Top-Format</label><input type="text" class="form-input" placeholder="z.B. Reels"></div>
+          </div>
+
+          <table class="data-table">
+            <tr><th>KPI</th><th>Wert</th><th>Δ Vormonat</th></tr>
+            <tr><td>Reichweite</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+            <tr><td>Aufrufe</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+            <tr><td>Interaktionen</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+            <tr><td>Engagement Rate</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+            <tr><td>Speicherungen</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+            <tr><td>Klicks auf Link</td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Analyse</h3></div>
+        <div class="card-body">
+          <div class="ab gr">
+            <span class="sec-title">✅ Was gut funktioniert</span>
+            <textarea class="form-input form-textarea" placeholder="z.B. How-to-Karussells erzielen die meisten Speicherungen …" style="background:white;"></textarea>
+          </div>
+          <div class="ab yw">
+            <span class="sec-title">❌ Was nicht funktioniert</span>
+            <textarea class="form-input form-textarea" placeholder="z.B. Statische Produktposts erzielen wenig Reichweite …" style="background:white;"></textarea>
+          </div>
+          <div class="ab bl">
+            <span class="sec-title">💡 Fehlende Potenziale</span>
+            <textarea class="form-input form-textarea" placeholder="z.B. Keine wiederkehrende Content-Reihe …" style="background:white;"></textarea>
+          </div>
+          <div class="ab gg">
+            <span class="sec-title">🎯 Nächste Chancen</span>
+            <textarea class="form-input form-textarea" placeholder="z.B. Boosting erfolgreicher organischer Posts …" style="background:white;"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">💡 <strong>Tipp:</strong> Fülle diese Seite für jeden Kanal aus – dupliziere sie einfach oder nutze separate Tabs.</div>
+
+</div>
+
+
+<!-- ══════════════════════════════════
+     TAB 4: SWOT
+══════════════════════════════════ -->
+<div class="page" id="page-3">
+
+  <div class="card">
+    <div class="card-header"><h3>Grunddaten</h3></div>
+    <div class="card-body">
+      <div class="form-grid-3">
+        <div class="form-group"><label>Marke / Kanal</label><input type="text" class="form-input" placeholder="z.B. Smarthirn Instagram"></div>
+        <div class="form-group"><label>Zeitraum</label><input type="text" class="form-input" placeholder="z.B. Q2 2026"></div>
+        <div class="form-group"><label>Fokus-KPI</label><input type="text" class="form-input" placeholder="z.B. Engagement Rate"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-cell s">
+      <div class="swot-cell-title">💪 Stärken (intern)</div>
+      <input class="swot-input" placeholder="Stärke 1 …">
+      <input class="swot-input" placeholder="Stärke 2 …">
+      <input class="swot-input" placeholder="Stärke 3 …">
+      <input class="swot-input" placeholder="Stärke 4 …">
+      <input class="swot-input" placeholder="Stärke 5 …">
+      <input class="swot-input" placeholder="Stärke 6 …" style="margin-bottom:0;">
+    </div>
+    <div class="swot-cell w">
+      <div class="swot-cell-title">🥴 Schwächen (intern)</div>
+      <input class="swot-input" placeholder="Schwäche 1 …">
+      <input class="swot-input" placeholder="Schwäche 2 …">
+      <input class="swot-input" placeholder="Schwäche 3 …">
+      <input class="swot-input" placeholder="Schwäche 4 …">
+      <input class="swot-input" placeholder="Schwäche 5 …">
+      <input class="swot-input" placeholder="Schwäche 6 …" style="margin-bottom:0;">
+    </div>
+    <div class="swot-cell o">
+      <div class="swot-cell-title">📢 Chancen (extern)</div>
+      <input class="swot-input" placeholder="Chance 1 …">
+      <input class="swot-input" placeholder="Chance 2 …">
+      <input class="swot-input" placeholder="Chance 3 …">
+      <input class="swot-input" placeholder="Chance 4 …">
+      <input class="swot-input" placeholder="Chance 5 …">
+      <input class="swot-input" placeholder="Chance 6 …" style="margin-bottom:0;">
+    </div>
+    <div class="swot-cell t">
+      <div class="swot-cell-title">🚨 Risiken (extern)</div>
+      <input class="swot-input" placeholder="Risiko 1 …">
+      <input class="swot-input" placeholder="Risiko 2 …">
+      <input class="swot-input" placeholder="Risiko 3 …">
+      <input class="swot-input" placeholder="Risiko 4 …">
+      <input class="swot-input" placeholder="Risiko 5 …">
+      <input class="swot-input" placeholder="Risiko 6 …" style="margin-bottom:0;">
+    </div>
+  </div>
+
+  <div class="insight-block">
+    <span class="sec-title">🔑 Key Insight – Wichtigste Erkenntnis</span>
+    <input type="text" placeholder="Was ist die eine Sache, die du aus dieser SWOT-Analyse mitnimmst?">
+    <input type="text" placeholder="Konkrete Schlussfolgerung …">
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Konkurrenzvergleich (optional)</h3></div>
+    <div class="card-body">
+      <table class="data-table">
+        <tr><th style="width:22%;">Wettbewerber</th><th>Stärke ggü. uns</th><th>Schwäche ggü. uns</th><th>Lernpotenzial</th></tr>
+        <tr><td><input placeholder="Name"></td><td><input placeholder="—"></td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+        <tr><td><input placeholder="Name"></td><td><input placeholder="—"></td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+        <tr><td><input placeholder="Name"></td><td><input placeholder="—"></td><td><input placeholder="—"></td><td><input placeholder="—"></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Strategien ableiten</h3></div>
+    <div class="card-body">
+      <div class="two-col">
+        <div>
+          <div style="background:#103030;padding:8px 12px;border-radius:4px;margin-bottom:10px;">
+            <p style="font-size:9px;font-weight:700;color:#F8D800;letter-spacing:1px;text-transform:uppercase;">SO-Strategie: Stärken + Chancen nutzen</p>
+          </div>
+          <textarea class="form-input form-textarea" placeholder="Wie können wir unsere Stärken nutzen, um von den Chancen zu profitieren?"></textarea>
+        </div>
+        <div>
+          <div style="background:#F8D800;padding:8px 12px;border-radius:4px;margin-bottom:10px;">
+            <p style="font-size:9px;font-weight:700;color:#103030;letter-spacing:1px;text-transform:uppercase;">WT-Strategie: Schwächen + Risiken minimieren</p>
+          </div>
+          <textarea class="form-input form-textarea" placeholder="Wie minimieren wir Schwächen und schützen uns vor Risiken?"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════
+     TAB 5: MASSNAHMEN
+══════════════════════════════════ -->
+<div class="page" id="page-4">
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-header"><h3>Nächste Schritte &amp; Prioritäten</h3></div>
+    <div class="card-body" style="padding-bottom:8px;">
+
+      <div class="ns-block">
+        <div class="ns-num">1</div>
+        <div class="ns-content">
+          <div class="form-group"><label>Maßnahme</label><input type="text" class="form-input" placeholder="Was genau soll umgesetzt werden?"></div>
+          <div class="ns-sub">
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Verantwortlich</label><input placeholder="Name / Team"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Deadline</label><input placeholder="z.B. 30.04.2026"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Priorität</label><select class="prio-select"><option>🔴 Hoch</option><option>🟡 Mittel</option><option>🟢 Niedrig</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ns-block">
+        <div class="ns-num">2</div>
+        <div class="ns-content">
+          <div class="form-group"><label>Maßnahme</label><input type="text" class="form-input" placeholder="Was genau soll umgesetzt werden?"></div>
+          <div class="ns-sub">
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Verantwortlich</label><input placeholder="Name / Team"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Deadline</label><input placeholder="z.B. 30.04.2026"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Priorität</label><select class="prio-select"><option>🔴 Hoch</option><option>🟡 Mittel</option><option>🟢 Niedrig</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ns-block">
+        <div class="ns-num">3</div>
+        <div class="ns-content">
+          <div class="form-group"><label>Maßnahme</label><input type="text" class="form-input" placeholder="Was genau soll umgesetzt werden?"></div>
+          <div class="ns-sub">
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Verantwortlich</label><input placeholder="Name / Team"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Deadline</label><input placeholder="z.B. 30.04.2026"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Priorität</label><select class="prio-select"><option>🔴 Hoch</option><option>🟡 Mittel</option><option>🟢 Niedrig</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ns-block">
+        <div class="ns-num">4</div>
+        <div class="ns-content">
+          <div class="form-group"><label>Maßnahme</label><input type="text" class="form-input" placeholder="Was genau soll umgesetzt werden?"></div>
+          <div class="ns-sub">
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Verantwortlich</label><input placeholder="Name / Team"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Deadline</label><input placeholder="z.B. 30.04.2026"></div>
+            <div><label style="font-size:8px;color:#666;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;">Priorität</label><select class="prio-select"><option>🔴 Hoch</option><option>🟡 Mittel</option><option>🟢 Niedrig</option></select></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="card-header"><h3>Retrospektive</h3></div>
+    <div class="card-body">
+      <div class="two-col">
+        <div>
+          <span class="sec-title">Was hat sich verbessert?</span>
+          <textarea class="form-input form-textarea" placeholder="Verbesserungen seit dem letzten Audit …"></textarea>
+        </div>
+        <div>
+          <span class="sec-title">Was muss noch angepasst werden?</span>
+          <textarea class="form-input form-textarea" placeholder="Offene Punkte und nächste Iterationen …"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <div>
+      <h2>Bereit für das nächste Level?</h2>
+      <p>Das Smarthirn System-Kit gibt dir das komplette Framework – von der Content-Strategie bis zur konkreten Umsetzung. Dauerhaft sichtbar werden.</p>
+    </div>
+    <button class="cta-btn" onclick="window.open('https://smarthirn.de','_blank')">System-Kit →</button>
+  </div>
+
+</div>
+
+</div><!-- /main -->
+
+<!-- SAVE BAR -->
+<div class="save-bar">
+  <p>Fortschritt wird <span>automatisch gespeichert</span></p>
+  <div class="save-actions">
+    <button class="btn-save" onclick="clearAll()">Zurücksetzen</button>
+    <button class="btn-save" onclick="exportJSON()">Export JSON</button>
+    <button class="btn-save primary" onclick="window.print()">⬇ Als PDF speichern</button>
+  </div>
+</div>
+
+<script>
+// ── TABS ──
+let currentTab = 0;
+function showTab(n) {
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===n));
+  currentTab = n;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  const inputs = document.querySelectorAll('input, textarea, select');
+  let filled = 0;
+  inputs.forEach(i => { if (i.value && i.value.trim()) filled++; });
+  const pct = Math.min(100, Math.round((filled / inputs.length) * 100));
+  document.getElementById('progress').style.width = pct + '%';
+}
+
+// ── CHECKLIST ──
+function toggle(el) {
+  el.classList.toggle('checked');
+  saveData();
+}
+
+// ── AUTOSAVE ──
+let saveTimer;
+function scheduleAutosave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveData, 800);
+}
+
+function saveData() {
+  const data = {};
+  document.querySelectorAll('[id]').forEach(el => {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') {
+      data[el.id] = el.value;
+    }
+  });
+  // Save checklist states
+  document.querySelectorAll('#checklist li').forEach((li, i) => {
+    data['check_' + i] = li.classList.contains('checked');
+  });
+  localStorage.setItem('smarthirn_audit', JSON.stringify(data));
+  updateProgress();
+}
+
+function loadData() {
+  const raw = localStorage.getItem('smarthirn_audit');
+  if (!raw) return;
+  const data = JSON.parse(raw);
+  Object.entries(data).forEach(([k, v]) => {
+    if (k.startsWith('check_')) {
+      const idx = parseInt(k.replace('check_',''));
+      const li = document.querySelectorAll('#checklist li')[idx];
+      if (li && v) li.classList.add('checked');
+    } else {
+      const el = document.getElementById(k);
+      if (el) el.value = v;
+    }
+  });
+  updateProgress();
+}
+
+function clearAll() {
+  if (!confirm('Alle Eingaben wirklich löschen?')) return;
+  localStorage.removeItem('smarthirn_audit');
+  document.querySelectorAll('input, textarea').forEach(i => i.value = '');
+  document.querySelectorAll('#checklist li').forEach(li => li.classList.remove('checked'));
+  updateProgress();
+}
+
+function exportJSON() {
+  const data = {};
+  document.querySelectorAll('input, textarea').forEach((el, i) => {
+    const label = el.closest('.form-group')?.querySelector('label')?.textContent || el.placeholder || 'Feld ' + i;
+    if (el.value) data[label] = el.value;
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'smarthirn_audit.json';
+  a.click();
+}
+
+// ── LISTEN ──
+document.addEventListener('input', scheduleAutosave);
+document.addEventListener('change', scheduleAutosave);
+
+// ── INIT ──
+loadData();
+updateProgress();
+</script>
+</body>
+</html>
